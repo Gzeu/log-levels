@@ -1,0 +1,5 @@
+2026-01-01T10:00:00Z INFO server started
+2026-01-01T10:00:01Z ERROR db connection refused id=17
+2026-01-01T10:00:02Z ERROR db connection refused id=18
+2026-01-01T10:00:03Z WARN retry scheduled
+2026-01-01T10:00:04Z ERROR db connection refused id=19
