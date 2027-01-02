@@ -1,0 +1,55 @@
+{
+  "tool": "log-levels",
+  "version": "1.0.0",
+  "summary": "Classified 5 lines; 3 errors in 1 clusters.",
+  "metrics": {
+    "lines": 6,
+    "clusters": 1,
+    "findings": 2,
+    "INFO": 1,
+    "ERROR": 3,
+    "WARN": 1,
+    "bytes": 248,
+    "checksum": "9d3405b6",
+    "score": 50,
+    "grade": "D",
+    "high": 2,
+    "warn": 0,
+    "info": 0
+  },
+  "score": 50,
+  "grade": "D",
+  "counts": {
+    "high": 2,
+    "warn": 0,
+    "info": 0
+  },
+  "items": [
+    {
+      "id": "ERROR_CLUSTER",
+      "level": "high",
+      "where": "x3",
+      "message": "db connection refused id=#"
+    },
+    {
+      "id": "ERROR_BURST",
+      "level": "high",
+      "where": "log",
+      "message": "More than 2 error-level lines in this snippet"
+    }
+  ],
+  "rules": [
+    {
+      "id": "ERROR_CLUSTER",
+      "level": "high",
+      "message": "db connection refused id=#",
+      "fix": "Review x3 and align it with the documented ERROR_CLUSTER rule."
+    },
+    {
+      "id": "ERROR_BURST",
+      "level": "high",
+      "message": "More than 2 error-level lines in this snippet",
+      "fix": "Review log and align it with the documented ERROR_BURST rule."
+    }
+  ]
+}
