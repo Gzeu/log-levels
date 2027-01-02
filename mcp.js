@@ -13,7 +13,12 @@ export function handleMcpLine(line){
   let msg;
   try { msg = JSON.parse(String(line || '{}')); }
   catch (e) { return { jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }; }
-  const id = msg && Object.prototype.hasOwnProperty.call(msg, 'id') ? msg.id : null;
+  if (!msg || typeof msg !== 'object' || Array.isArray(msg))
+    return { jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Invalid Request' } };
+  const hasId = Object.prototype.hasOwnProperty.call(msg, 'id');
+  const id = hasId ? msg.id : null;
+  /* JSON-RPC 2.0 notifications (no id) receive no response at all. */
+  if (!hasId) return null;
   const method = msg && msg.method;
   if (method === 'initialize') {
     return { jsonrpc: '2.0', id: id, result: { protocolVersion: '2024-11-05',
@@ -43,7 +48,8 @@ export function startMcpStdio(){
       const line = buf.slice(0, idx).trim();
       buf = buf.slice(idx + 1);
       if (!line) continue;
-      process.stdout.write(JSON.stringify(handleMcpLine(line)) + '\n');
+      const resp = handleMcpLine(line);
+      if (resp !== null) process.stdout.write(JSON.stringify(resp) + '\n');
     }
   });
 }
