@@ -17,6 +17,7 @@ Send one JSON-RPC 2.0 object per line on stdin; each response is one JSON line o
 - `initialize` → protocol version `2024-11-05`, `tools` capability and server info.
 - `tools/list` → `analyze` and `check` with JSON Schema input definitions.
 - `tools/call` with `params.name = "analyze" | "check"` and `params.arguments.input` → versioned JSON report as a text content block; `check` also returns `strictPass`.
+- JSON-RPC notifications (messages without `id`, e.g. `notifications/initialized`) produce no stdout line.
 
 ### Example
 
@@ -24,5 +25,5 @@ Send one JSON-RPC 2.0 object per line on stdin; each response is one JSON line o
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"analyze","arguments":{"input":"sample text"}}}
 ```
 
-Invalid JSON returns `-32700`; unknown methods or tools return `-32601`. Exit codes, report schema
+Invalid JSON returns `-32700`, invalid requests `-32600`, and unknown methods or tools `-32601`. Exit codes, report schema
 and severity weights remain identical to `cli.js`; see `docs/SPEC.md` for the full contract.

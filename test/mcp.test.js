@@ -23,5 +23,7 @@ test('MCP tools/call returns the same deterministic JSON report every time', () 
 
 test('MCP malformed JSON and unknown methods return JSON-RPC errors', () => {
   assert.equal(handleMcpLine('{not json').error.code, -32700);
+  assert.equal(handleMcpLine('null').error.code, -32600);
   assert.equal(handleMcpLine(JSON.stringify({ jsonrpc: '2.0', id: 9, method: 'nope' })).error.code, -32601);
+  assert.equal(handleMcpLine(JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' })), null);
 });
